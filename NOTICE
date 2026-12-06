@@ -1,0 +1,17 @@
+Noir Essence
+Copyright (C) 2026 u1145h
+
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option)
+any later version. See the LICENSE file.
+
+Noir Essence is a modified work. It contains code from:
+
+- Primary, Copyright (C) Cecilia May, GPL-3.0
+- Primary Simplified, Copyright (C) voitech, GPL-3.0
+- Minimal, Copyright (c) 2020-2024 Steph Ango, MIT License
+- Baseline, Copyright (c) 2026 svnaxis, MIT License
+
+Modified by u1145h in 2026: new palette and colour system, renamed tokens
+and settings, rewritten documentation.
