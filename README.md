@@ -26,6 +26,12 @@ A charcoal-and-cream theme for [Obsidian](https://obsidian.md), with red, orange
 
 Light mode uses darker shades of each accent so text stays readable on cream.
 
+## AMOLED black
+
+On phones and tablets, dark mode uses pure black (`#000000`) backgrounds, which save power and look deeper on OLED screens. Text, borders and accent colours stay the same, and hover states, tags and input fields get a light tint so they still show on black. Desktop keeps the charcoal background.
+
+You can switch AMOLED on or off for phone, tablet and desktop separately in Style Settings, under **Appearance → AMOLED black**. Light mode is never affected.
+
 ## Features
 
 - Floating editor panes with soft shadows and small press-down animations on buttons and tabs
@@ -57,7 +63,7 @@ Install the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings
 
 | Group | Options |
 | --- | --- |
-| Appearance | Accent palette (default, or your Obsidian accent colour), layout density, colourful headings, heading backgrounds |
+| Appearance | Accent palette (default, or your Obsidian accent colour), layout density, colourful headings, heading backgrounds, AMOLED black on phone, tablet and desktop |
 | Motion and performance | Reduce theme motion, focus mode, remove popup blur |
 | Workspace | Ribbon style, status bar style, which status bar items to show |
 | Editor and notes | Editing area (sheet, outline or off), line or dot grid background, line width, active line highlight, lines under titles, link underlines, alternative checkboxes, embed titles, dimmed images in dark mode, properties heading |

@@ -763,6 +763,79 @@ body {
   --color-pink-rgb: 223, 121, 128;
   --ne-inactive: #F7F3EA36;
 }
+body.theme-dark.is-phone:not(.amoled-phone_off),
+body.theme-dark.is-tablet:not(.amoled-tablet_off),
+body.theme-dark:not(.is-mobile).amoled-desktop_on {
+  --color-d-gray-100: #000000;
+  --color-d-gray-110: #000000;
+  --color-d-gray-120: #000000;
+  --color-d-gray-130: #111314;
+  --color-d-gray-140: #000000;
+  --color-d-red-70: #411816;
+  --color-d-red-80: #4F3A38;
+  --color-d-red-90: #3F2E2C;
+  --color-d-red-100: #070101;
+  --color-d-red-110: #050101;
+  --color-d-red-120: #040101;
+  --color-d-red-130: #221B1B;
+  --color-d-red-140: #010000;
+  --color-d-orange-70: #40220F;
+  --color-d-orange-80: #4D3F36;
+  --color-d-orange-90: #3D322A;
+  --color-d-orange-100: #070201;
+  --color-d-orange-110: #050100;
+  --color-d-orange-120: #040100;
+  --color-d-orange-130: #211D1A;
+  --color-d-orange-140: #010000;
+  --color-d-yellow-70: #372A13;
+  --color-d-yellow-80: #484337;
+  --color-d-yellow-90: #39352C;
+  --color-d-yellow-100: #050301;
+  --color-d-yellow-110: #030201;
+  --color-d-yellow-120: #030200;
+  --color-d-yellow-130: #1F1E1B;
+  --color-d-yellow-140: #010100;
+  --color-d-green-70: #2C3017;
+  --color-d-green-80: #424639;
+  --color-d-green-90: #33372D;
+  --color-d-green-100: #040401;
+  --color-d-green-110: #020301;
+  --color-d-green-120: #020201;
+  --color-d-green-130: #1C1F1B;
+  --color-d-green-140: #010100;
+  --color-d-cyan-70: #223020;
+  --color-d-cyan-80: #3D453D;
+  --color-d-cyan-90: #2F3730;
+  --color-d-cyan-100: #020402;
+  --color-d-cyan-110: #010301;
+  --color-d-cyan-120: #010201;
+  --color-d-cyan-130: #1A1F1D;
+  --color-d-cyan-140: #000100;
+  --color-d-blue-70: #1E2E2A;
+  --color-d-blue-80: #3B4442;
+  --color-d-blue-90: #2E3635;
+  --color-d-blue-100: #020403;
+  --color-d-blue-110: #010202;
+  --color-d-blue-120: #010202;
+  --color-d-blue-130: #191F1F;
+  --color-d-blue-140: #000101;
+  --color-d-purple-70: #3A2128;
+  --color-d-purple-80: #4A3E41;
+  --color-d-purple-90: #3A3133;
+  --color-d-purple-100: #060203;
+  --color-d-purple-110: #040102;
+  --color-d-purple-120: #030101;
+  --color-d-purple-130: #201C1E;
+  --color-d-purple-140: #010001;
+  --color-d-pink-70: #3D1D1F;
+  --color-d-pink-80: #4D3C3D;
+  --color-d-pink-90: #3C2F30;
+  --color-d-pink-100: #070202;
+  --color-d-pink-110: #040101;
+  --color-d-pink-120: #030101;
+  --color-d-pink-130: #211B1C;
+  --color-d-pink-140: #010000;
+}
 /* @end palette */
 .theme-light {
   color-scheme: light;
@@ -2947,6 +3020,38 @@ body {
     inset 0px 0px 0px 1px rgba(0, 0, 0, 0.3),
     inset 0px -2px 0px 0px rgba(0, 0, 0, 0.25),
     0px 2px 3px 0px rgba(0, 0, 0, 0.29);
+}
+
+/*────────────────────────────────────
+
+  4b. AMOLED
+
+  Pure black surfaces on top of dark mode, for OLED screens. On by
+  default on phones and tablets, off on desktop; each device has its
+  own switch in Style Settings (Appearance > AMOLED black). The
+  palette steps are swapped in the generated block in section 3;
+  this section fixes the tokens that darken with translucent black,
+  which would vanish on #000, by lightening with the cream instead.
+  The selector list must match AMOLED_SELECTOR in
+  scripts/build-palette.mjs.
+
+────────────────────────────────────*/
+
+body.theme-dark.is-phone:not(.amoled-phone_off),
+body.theme-dark.is-tablet:not(.amoled-tablet_off),
+body.theme-dark:not(.is-mobile).amoled-desktop_on {
+  --ne-amoled-lift-1: color-mix(in srgb, var(--color-d-gray-10) 5%, transparent);
+  --ne-amoled-lift-2: color-mix(in srgb, var(--color-d-gray-10) 8%, transparent);
+  --ne-amoled-lift-3: color-mix(in srgb, var(--color-d-gray-10) 12%, transparent);
+  --background-modifier-hover: var(--ne-amoled-lift-2);
+  --interactive-normal: var(--color-d-gray-130);
+  --pill-background: var(--ne-amoled-lift-1);
+  --metadata-input-background-active: var(--ne-amoled-lift-1);
+  --tag-background: var(--ne-amoled-lift-1);
+  --tag-background-hover: var(--ne-amoled-lift-2);
+  --tag-border-color: var(--ne-amoled-lift-2);
+  --tag-border-color-hover: var(--ne-amoled-lift-3);
+  --background-modifier-cover: rgba(0, 0, 0, 0.6);
 }
 
 /*────────────────────────────────────
@@ -10253,6 +10358,45 @@ settings:
     value: heading-bg_subtle
   - label: Colorful
     value: heading-bg_colorful
+- id: amoled-heading
+  type: heading
+  level: 3
+  collapsed: false
+  title: AMOLED black
+- id: amoled-info
+  type: info-text
+  markdown: true
+  description: Pure black backgrounds in dark mode, for OLED screens. Text, borders and accent colours stay the same. Has no effect in light mode.
+- id: amoled-phone
+  type: class-select
+  title: AMOLED on phone
+  allowEmpty: false
+  default: amoled-phone-default
+  options:
+  - label: On
+    value: amoled-phone-default
+  - label: Off
+    value: amoled-phone_off
+- id: amoled-tablet
+  type: class-select
+  title: AMOLED on tablet
+  allowEmpty: false
+  default: amoled-tablet-default
+  options:
+  - label: On
+    value: amoled-tablet-default
+  - label: Off
+    value: amoled-tablet_off
+- id: amoled-desktop
+  type: class-select
+  title: AMOLED on desktop
+  allowEmpty: false
+  default: amoled-desktop-default
+  options:
+  - label: Off
+    value: amoled-desktop-default
+  - label: On
+    value: amoled-desktop_on
 - id: essential-motion
   type: heading
   level: 2

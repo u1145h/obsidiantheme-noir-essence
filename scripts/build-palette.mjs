@@ -17,6 +17,12 @@
 //   gray  : dark 100 = editor (bg-light), 120 = frame/sidebars (background),
 //           80 = border, 90 = hover, 10/20 = the two whites;
 //           light 20 = editor, 40 = sidebars, 130/140 = text.
+//
+// AMOLED: a third set of dark steps, applied on top of dark mode by the
+// AMOLED selector below (phone and tablet by default, desktop on request,
+// each switchable in Style Settings). Surfaces become pure black; border,
+// hover, text and accent colours stay the same. Only the steps that change
+// are emitted: gray 100-140 and the hue-tinted surfaces 70-140.
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -36,7 +42,15 @@ const SOURCE = {
   cyan: "#89B482", // the second green
   blue: "#7DAEA3",
   purple: "#D3869B",
+  amoled: "#000000",
 };
+
+// Where the AMOLED steps apply. Keep in sync with section 4b of theme.css.
+const AMOLED_SELECTOR = [
+  "body.theme-dark.is-phone:not(.amoled-phone_off)",
+  "body.theme-dark.is-tablet:not(.amoled-tablet_off)",
+  "body.theme-dark:not(.is-mobile).amoled-desktop_on",
+].join(",\n");
 
 // Not in the source palette but used throughout the theme (stars, highlights,
 // warnings, yellow callouts, folder colours): derived by mixing two source
@@ -158,7 +172,16 @@ for (const [s, t] of [
 lGray[130] = S.hover;
 lGray[140] = S.background;
 
-function darkRamp(h) {
+// AMOLED grays: every surface pure black. 130 (inputs, inline code, table
+// headers) is raised to the normal background so those still read as fields.
+const aGray = { ...dGray };
+aGray[100] = S.amoled;
+aGray[110] = S.amoled;
+aGray[120] = S.amoled;
+aGray[130] = S.background;
+aGray[140] = S.amoled;
+
+function darkRamp(h, gray = dGray) {
   const r = {};
   r[10] = mix(h, S.white, 0.38);
   r[20] = mix(h, S.white, 0.6);
@@ -166,9 +189,9 @@ function darkRamp(h) {
   r[40] = h;
   r[50] = mix(h, S.background, 0.8);
   r[60] = mix(h, S.background, 0.6);
-  r[70] = mix(h, dGray[100], 0.4);
+  r[70] = mix(h, gray[100], 0.4);
   const tint = { 80: 0.2, 90: 0.17, 100: 0.14, 110: 0.12, 120: 0.11, 130: 0.09, 140: 0.08 };
-  for (const [s, p] of Object.entries(tint)) r[s] = mix(h, dGray[s], p);
+  for (const [s, p] of Object.entries(tint)) r[s] = mix(h, gray[s], p);
   return r;
 }
 
@@ -188,11 +211,13 @@ function lightRamp(h) {
   return r;
 }
 
-const ramps = { l: { gray: lGray }, d: { gray: dGray } };
+const ramps = { l: { gray: lGray }, d: { gray: dGray }, a: { gray: aGray } };
 for (const hue of HUES) {
   ramps.l[hue] = lightRamp(S[hue]);
   ramps.d[hue] = darkRamp(S[hue]);
+  ramps.a[hue] = darkRamp(S[hue], aGray);
 }
+const AMOLED_STEPS = { gray: [100, 110, 120, 130, 140], hue: [70, 80, 90, 100, 110, 120, 130, 140] };
 
 /* ---------- output ---------- */
 
@@ -223,6 +248,12 @@ function block() {
   };
   scheme("l", ".theme-light", `color-mix(in srgb, ${S.background} 18%, transparent)`);
   scheme("d", ".theme-dark", S.inactive);
+  out.push(`${AMOLED_SELECTOR} {`);
+  for (const s of AMOLED_STEPS.gray) out.push(`  --color-d-gray-${s}: ${ramps.a.gray[s]};`);
+  for (const hue of HUES) {
+    for (const s of AMOLED_STEPS.hue) out.push(`  --color-d-${hue}-${s}: ${ramps.a[hue][s]};`);
+  }
+  out.push("}");
   out.push("/* @end palette */");
   return out.join("\n");
 }
@@ -245,6 +276,16 @@ function report() {
   for (const h of HUES) row(`${h}-40 on editor`, d[h][40], d.gray[100], 4.5);
   for (const h of HUES) row(`dark text on ${h}-40 fill`, d.gray[140], d[h][40], 4.5);
   row("dark text on gray-50 fill", d.gray[140], d.gray[50], 4.5);
+  const a = ramps.a;
+  rows.push("AMOLED");
+  row("text-normal on black", a.gray[20], a.gray[100], 7);
+  row("text-muted on black", a.gray[40], a.gray[100], 4.5);
+  row("text-faint on black", a.gray[50], a.gray[100], 3);
+  row("text-normal on raised field", a.gray[20], a.gray[130], 7);
+  row("border vs black", a.gray[80], a.gray[100], 1.2);
+  row("hover vs black", a.gray[90], a.gray[100], 1.2);
+  for (const h of HUES) row(`${h}-40 on black`, a[h][40], a.gray[100], 4.5);
+  for (const h of HUES) row(`black text on ${h}-40 fill`, a.gray[140], a[h][40], 4.5);
   rows.push("LIGHT");
   row("text-normal on editor", l.gray[130], l.gray[20], 7);
   row("text-normal on sidebar", l.gray[130], l.gray[40], 7);
